@@ -18,7 +18,7 @@ description = "DjangoCon US call for proposals, powered by pretalx"
 name = "cfp-djangocon-us"
 readme = "README.md"
 requires-python = ">=3.14"
-version = "2026.12.5"
+version = "2026.12.6"
 
 [tool.black]
 target-version = ["py314"]
@@ -26,7 +26,7 @@ target-version = ["py314"]
 [tool.bumpver]
 commit = true
 commit_message = ":bookmark: bump version {old_version} -> {new_version}"
-current_version = "2026.12.5"
+current_version = "2026.12.6"
 push = false  # disabled for GitHub Actions
 tag = true
 version_pattern = "YYYY.MM.INC1"
