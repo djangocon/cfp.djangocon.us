@@ -78,9 +78,13 @@ Environment variables (set them on both apps; values live only in Coolify):
 | `WEB_CONCURRENCY`          | gunicorn workers, default `3`                                |
 | `WORKER_CONCURRENCY`       | Celery processes, default `2`                                |
 
-pretalx also wants `manage runperiodic` run every few minutes (Coolify:
-Scheduled Task on the web app, `*/5 * * * *`, command
-`uv run --no-sync -m manage runperiodic`).
+pretalx needs no Celery beat. Its periodic work runs from Coolify Scheduled
+Tasks on the web app:
+
+| Task          | Frequency     | Command                                    |
+|---------------|---------------|--------------------------------------------|
+| runperiodic   | `*/5 * * * *` | `uv run --no-sync -m manage runperiodic`   |
+| clearsessions | `0 4 1 * *`   | `uv run --no-sync -m manage clearsessions` |
 
 After the first deploy, create the admin user from the web app's terminal:
 

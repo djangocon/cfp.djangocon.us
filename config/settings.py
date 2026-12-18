@@ -100,8 +100,18 @@ INSTALLED_APPS += ["django_prodserver"]  # noqa: F405
 PRODUCTION_PROCESSES = {
     "web": {
         "BACKEND": "django_prodserver.backends.servers.gunicorn.GunicornServer",
-        "ARGS": {"bind": "0.0.0.0:8000", "workers": env.str("WEB_CONCURRENCY", default="3")},
+        # Matches pretalx's documented gunicorn options (recycle workers to
+        # contain memory growth); see docs.pretalx.org/administrator/installation/
+        "ARGS": {
+            "bind": "0.0.0.0:8000",
+            "workers": env.str("WEB_CONCURRENCY", default="3"),
+            "max-requests": "1200",
+            "max-requests-jitter": "50",
+        },
     },
+    # pretalx needs a Celery worker (emails, image processing, cleanup) but no
+    # Celery beat: its periodic work runs from `manage runperiodic` on a timer
+    # (a Coolify scheduled task), as pretalx's install docs describe.
     "worker": {
         "BACKEND": "django_prodserver.backends.workers.celery.CeleryWorker",
         "APP": "pretalx.celery_app.app",
