@@ -21,6 +21,10 @@ Live at <https://cfp.defna.org> (and later <https://cfp.djangocon.us>).
   <https://docs.pretalx.org/administrator/configure/>.
 - `config/urls.py` serves pretalx plus `/version.txt`, and serves uploads from
   `/media/` itself, since there is no nginx in front of the app.
+- The Django admin is at `/django-admin/` (set `ADMIN_URL` to move it) and is
+  superuser-only. It's separate from pretalx's own instance admin at
+  `/orga/admin/`. django-scopes is turned off for admin requests so it can
+  browse every event's data.
 - **web** runs gunicorn through django-prodserver (`start-web.sh`), after
   running migrations. Health check: pretalx's `/healthcheck/`, which checks the
   database and Redis.
@@ -74,6 +78,7 @@ Environment variables (set them on both apps; values live only in Coolify):
 | `PRETALX_MAIL_TLS`         | `True` for STARTTLS on 587                                   |
 | `PRETALX_LOGGING_EMAIL`    | Optional: who gets error emails                              |
 | `PRETALX_TIME_ZONE`        | Optional, default `UTC`                                      |
+| `ADMIN_URL`                | Optional Django admin path, default `django-admin/`          |
 | `SENTRY_DSN`               | Optional                                                     |
 | `WEB_CONCURRENCY`          | gunicorn workers, default `3`                                |
 | `WORKER_CONCURRENCY`       | Celery processes, default `2`                                |

@@ -93,6 +93,20 @@ if SENTRY_DSN:
         send_default_pii=env.bool("SENTRY_SEND_DEFAULT_PII", default=False),
     )
 
+# Django admin
+# pretalx doesn't ship django.contrib.admin. We add it at ADMIN_URL for staff
+# (users with is_staff, and is_superuser for full access). pretalx's own
+# instance admin is separate, at /orga/admin/.
+
+ADMIN_URL = env.str("ADMIN_URL", default="django-admin/")
+
+INSTALLED_APPS += ["django.contrib.admin", "config"]  # noqa: F405
+
+MIDDLEWARE.insert(  # noqa: F405
+    MIDDLEWARE.index("django.contrib.auth.middleware.AuthenticationMiddleware") + 1,  # noqa: F405
+    "config.middleware.AdminScopesDisabledMiddleware",
+)
+
 # Django Prodserver settings
 
 INSTALLED_APPS += ["django_prodserver"]  # noqa: F405

@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.contrib import admin
 from django.urls import path, re_path
 
 from config.views import VersionView, serve_media
@@ -6,6 +7,7 @@ from pretalx.urls import handler400, handler403, handler404, handler500  # noqa:
 from pretalx.urls import urlpatterns as pretalx_urlpatterns
 
 urlpatterns = [
+    path(settings.ADMIN_URL, admin.site.urls),
     path("version.txt", VersionView.as_view()),
 ]
 
