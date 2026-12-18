@@ -52,7 +52,7 @@ force-pushes after tests pass on `main`:
 
 | App          | Dockerfile           | Port | Domain                  |
 |--------------|----------------------|------|-------------------------|
-| `cfp:web`    | `/Dockerfile.web`    | 8000 | `https://cfp.defna.org` |
+| `cfp:web`    | `/Dockerfile.web`    | 8000 | `https://cfp.defna.org`, `https://cfp.djangocon.us` |
 | `cfp:worker` | `/Dockerfile.worker` | —    | —                       |
 
 Both mount the same host directory at `/data` (Persistent Storage, directory
@@ -90,10 +90,14 @@ uv run --no-sync -m manage init
 
 ### Moving to cfp.djangocon.us
 
-Once DNS points at the server: add `https://cfp.djangocon.us` to the web
-app's domains, set `PRETALX_SITE_URL=https://cfp.djangocon.us` on both apps,
-and redeploy. Keep `cfp.defna.org` on the app (Coolify can redirect it) so old
-links keep working.
+The web app already serves both `https://cfp.defna.org` and
+`https://cfp.djangocon.us`. Traefik gets the cfp.djangocon.us certificate once
+its DNS points at the server (178.156.210.152). Then either:
+
+- set the DjangoCon US event's **custom domain** to `https://cfp.djangocon.us`
+  in pretalx (event settings), keeping cfp.defna.org as the organiser site, or
+- make it the whole site: set `PRETALX_SITE_URL=https://cfp.djangocon.us` on
+  both apps and redeploy.
 
 ### Upgrading pretalx
 
