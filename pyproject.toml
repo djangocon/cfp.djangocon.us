@@ -1,0 +1,94 @@
+[dependency-groups]
+dev = [
+  "pytest",
+  "pytest-django"
+]
+
+[project]
+dependencies = [
+  "django-prodserver[gunicorn]",
+  "environs[django]",
+  # pretalx pins Django itself (Django~=6.0 as of 2026.2). Upgrade pretalx on
+  # purpose, reading its changelog: https://docs.pretalx.org/changelog/
+  "pretalx==2026.2.1",
+  "psycopg[binary]",
+  "sentry-sdk"
+]
+description = "DjangoCon US call for proposals, powered by pretalx"
+name = "cfp-djangocon-us"
+readme = "README.md"
+requires-python = ">=3.14"
+version = "2026.12.1"
+
+[tool.black]
+target-version = ["py314"]
+
+[tool.bumpver]
+commit = true
+commit_message = ":bookmark: bump version {old_version} -> {new_version}"
+current_version = "2026.12.1"
+push = false  # disabled for GitHub Actions
+tag = true
+version_pattern = "YYYY.MM.INC1"
+
+[tool.bumpver.file_patterns]
+"config/__init__.py" = [
+  '__version__ = "{version}"'
+]
+"pyproject.toml" = [
+  'version = "{version}"'
+]
+
+[tool.coverage.run]
+omit = [
+  "*/admin.py",
+  "*/manage.py",
+  "*/migrations/*",
+  "*/tests/*",
+  "conftest.py"
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+addopts = "--nomigrations --reuse-db"
+norecursedirs = ".git* data media static staticfiles templates"
+python_files = "test_*.py"
+
+[tool.ruff]
+# Exclude a variety of commonly ignored directories.
+exclude = [
+  ".bzr",
+  ".direnv",
+  ".eggs",
+  ".git",
+  ".github",
+  ".hg",
+  ".ruff_cache",
+  ".svn",
+  ".tox",
+  ".venv",
+  "__pypackages__",
+  "_build",
+  "build",
+  "dist",
+  "migrations",
+  "node_modules",
+  "static"
+]
+# Same as Black.
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+# Allow unused variables when underscore-prefixed.
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+# Allow autofix for all enabled rules (when `--fix`) is provided.
+fixable = ["A", "B", "C", "D", "E", "F"]
+ignore = ["E501", "E741"]  # temporary
+per-file-ignores = {}
+# Enable Pyflakes `E` and `F` codes by default.
+select = ["E", "F"]
+unfixable = []
+
+[tool.uv]
+package = false

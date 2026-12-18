@@ -1,0 +1,14 @@
+**/__pycache__
+*.pyc
+.*
+compose.override.yml
+compose.yml
+Dockerfile*
+justfile
+README.md
+# Built inside the image by `manage rebuild`; a host copy would only be stale.
+static/
+staticfiles/
+# pretalx data dir (uploads, logs, generated secret); a volume in production.
+data/
+media/
